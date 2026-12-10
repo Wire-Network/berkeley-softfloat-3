@@ -1,4 +1,4 @@
-/* Every target builds the 8086-SSE specialization, so these results are the same bits on x86_64, arm64 and wasm:
+/* Every CMake target builds the 8086-SSE specialization, so these results are the same bits on x86_64, arm64 and wasm:
  * the default NaN has the sign bit set, a NaN operand A wins over operand B, invalid conversions return the
  * x86 integer values, and tininess is detected after rounding. */
 #include <softfloat.h>

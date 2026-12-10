@@ -16,7 +16,8 @@ set( C_DEFINES "-DSOFTFLOAT_FAST_INT64 -DSOFTFLOAT_ROUND_EVEN -DINLINE_LEVEL=5 -
 set( CMAKE_C_FLAGS " -Wall -Werror-implicit-function-declaration -Wno-conversion ${CMAKE_C_FLAGS} ${C_DEFINES}" )
 
 # The specialization decides NaN encodings, NaN propagation, tininess and invalid-conversion results, so every
-# target builds 8086-SSE (portable C). Linux-x86_64-GCC/platform.h describes any little-endian GCC/Clang target.
+# CMake target builds 8086-SSE (portable C). Linux-x86_64-GCC/platform.h describes any little-endian GCC/Clang
+# target. The bundled build/*/Makefile recipes keep their own specializations.
 set(ARCH_SOURCE_TYPE 8086-SSE)
 if(EMSCRIPTEN OR CMAKE_SYSTEM_NAME STREQUAL "Emscripten" OR CMAKE_SYSTEM_PROCESSOR MATCHES "wasm|wasm32|wasm64")
    message(STATUS "Configuring for wasm")
@@ -375,7 +376,9 @@ if(BUILD_TESTING AND (NOT SOFTFLOAT_TARGET_WASM OR SOFTFLOAT_WASM_THREADS))
    target_compile_features(softfloat_thread_local_state_test PRIVATE cxx_std_11)
    target_link_libraries(softfloat_thread_local_state_test PRIVATE softfloat Threads::Threads)
    add_test(NAME softfloat_thread_local_state_test COMMAND softfloat_thread_local_state_test)
+endif()
 
+if(BUILD_TESTING)
    add_executable(softfloat_specialization_test tests/softfloat_specialization_test.c)
    target_compile_features(softfloat_specialization_test PRIVATE c_std_99)
    target_link_libraries(softfloat_specialization_test PRIVATE softfloat)
